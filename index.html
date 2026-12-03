@@ -1,285 +1,88 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GameVerse - Ultimate Gaming Platform</title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts for Gaming Look -->
-    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <!-- Supabase JS -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
-    <style>
-        body {
-            font-family: 'Poppins', sans-serif;
-            background-color: #0b0f19;
-            background-image: radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
-                              radial-gradient(circle at 85% 30%, rgba(168, 85, 247, 0.15), transparent 25%);
-        }
-        .gaming-font {
-            font-family: 'Orbitron', sans-serif;
-        }
-        /* Neon Glow Effects */
-        .neon-text {
-            text-shadow: 0 0 10px rgba(59, 130, 246, 0.8), 0 0 20px rgba(59, 130, 246, 0.4);
-        }
-        .neon-border {
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
-            border: 1px solid rgba(59, 130, 246, 0.3);
-        }
-        .glass-panel {
-            background: rgba(17, 24, 39, 0.7);
-            backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .active-tab {
-            background: linear-gradient(90deg, #3b82f6, #8b5cf6);
-            box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
-        }
-    </style>
-</head>
-<body class="text-white min-h-screen flex flex-col">
-
-    <!-- Header / Navbar -->
-    <header class="glass-panel sticky top-0 z-50 px-6 py-4 flex justify-between items-center border-b border-gray-700/50">
-        <h1 class="text-3xl font-black gaming-font text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500 neon-text tracking-wider flex items-center gap-2">
-            <span>GAME</span>VERSE <span class="text-2xl">🎮</span>
-        </h1>
-        <button id="loginBtn" class="bg-blue-600/20 hover:bg-blue-600/40 border border-blue-500 text-blue-400 hover:text-white px-5 py-2 rounded-lg text-sm font-semibold transition-all duration-300 shadow-[0_0_10px_rgba(59,130,246,0.3)]">
-            Login / Sign Up
-        </button>
-    </header>
-
-    <!-- Main Content -->
-    <main class="flex-grow p-4 md:p-8 max-w-5xl mx-auto w-full">
-        
-        <!-- Game Tabs -->
-        <div class="flex space-x-3 mb-8 overflow-x-auto pb-2 scrollbar-hide">
-            <button class="game-tab active-tab px-6 py-3 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 whitespace-nowrap text-white" data-game="ludo">
-                🎲 লুডু
-            </button>
-            <button class="game-tab bg-gray-800/80 hover:bg-gray-700 border border-gray-700 px-6 py-3 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 whitespace-nowrap text-gray-300" data-game="freefire">
-                🔫 ফ্রি ফায়ার
-            </button>
-            <button class="game-tab bg-gray-800/80 hover:bg-gray-700 border border-gray-700 px-6 py-3 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 whitespace-nowrap text-gray-300" data-game="crash">
-                🚀 ক্র্যাশ
-            </button>
-        </div>
-
-        <!-- Leaderboard Section -->
-        <div class="glass-panel rounded-2xl shadow-2xl overflow-hidden neon-border relative">
-            <!-- Header Glow -->
-            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-blue-500"></div>
-            
-            <div class="p-6 border-b border-gray-700/50 flex justify-between items-center bg-gray-900/50">
-                <h2 class="text-2xl font-bold gaming-font text-gray-100 flex items-center gap-2" id="leaderboardTitle">
-                    <span class="text-blue-500">//</span> লুডু লিডারবোর্ড
-                </h2>
-                <span class="flex items-center gap-2 text-xs font-semibold text-green-400 bg-green-400/10 px-3 py-1 rounded-full border border-green-400/20">
-                    <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span> Live Update
-                </span>
-            </div>
-            
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead>
-                        <tr class="bg-gray-800/50 text-gray-400 text-xs uppercase tracking-wider font-semibold">
-                            <th class="p-4 border-b border-gray-700/50">র‍্যাংক</th>
-                            <th class="p-4 border-b border-gray-700/50">প্লেয়ারের নাম</th>
-                            <th class="p-4 border-b border-gray-700/50 text-center">ম্যাচ</th>
-                            <th class="p-4 border-b border-gray-700/50 text-right">স্কোর</th>
-                        </tr>
-                    </thead>
-                    <tbody id="leaderboardBody" class="divide-y divide-gray-800/50">
-                        <!-- Loading State -->
-                        <tr>
-                            <td colspan="4" class="p-8 text-center text-gray-400 animate-pulse">
-                                <svg class="animate-spin h-6 w-6 text-blue-500 mx-auto mb-2" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path></svg>
-                                ডেটা লোড হচ্ছে...
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-
-        <!-- Admin Panel (Hidden by default) -->
-        <div id="adminPanel" class="mt-8 glass-panel rounded-2xl p-6 hidden border border-purple-500/30 relative overflow-hidden">
-             <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-purple-500 to-pink-500"></div>
-            <h2 class="text-xl font-bold gaming-font text-purple-400 mb-2">অ্যাডমিন কন্ট্রোল প্যানেল</h2>
-            <p class="text-sm text-gray-400 mb-6">এখান থেকে আপনি নতুন ইভেন্ট এবং টুর্নামেন্ট ম্যানেজ করতে পারবেন।</p>
-            <button class="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white px-6 py-2 rounded-lg text-sm font-bold shadow-lg transition-transform transform hover:scale-105">
-                + নতুন ইভেন্ট তৈরি করুন
-            </button>
-        </div>
-
-    </main>
-
-    <!-- Login Modal -->
-    <div id="loginModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center hidden z-50">
-        <div class="glass-panel p-8 rounded-2xl shadow-2xl w-11/12 max-w-sm border border-blue-500/30 relative">
-            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-white text-2xl">&times;</button>
-            <h2 class="text-2xl font-bold gaming-font text-center mb-6 text-blue-400">ACCESS PORTAL</h2>
-            
-            <div class="space-y-4">
-                <div>
-                    <label class="text-xs text-gray-400 mb-1 block">ইমেইল</label>
-                    <input type="email" id="email" placeholder="you@example.com" class="w-full bg-gray-900/50 text-white p-3 rounded-lg border border-gray-700 outline-none focus:border-blue-500 transition-colors">
-                </div>
-                <div>
-                    <label class="text-xs text-gray-400 mb-1 block">পাসওয়ার্ড</label>
-                    <input type="password" id="password" placeholder="••••••••" class="w-full bg-gray-900/50 text-white p-3 rounded-lg border border-gray-700 outline-none focus:border-blue-500 transition-colors">
-                </div>
-            </div>
-
-            <button id="submitLogin" class="w-full mt-6 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white p-3 rounded-lg font-bold tracking-wide shadow-[0_0_15px_rgba(59,130,246,0.4)] transition-all">
-                লগইন করুন
-            </button>
-            <p id="authMessage" class="text-sm text-red-400 mt-4 text-center hidden bg-red-400/10 p-2 rounded border border-red-400/20"></p>
-        </div>
-    </div>
-
-    <script>
-        // ==========================================
-        // ১. Supabase কনফিগারেশন
-        // ==========================================
-        const SUPABASE_URL = 'https://rpelzhwazrltumnpvvdg.supabase.co'; 
-        const SUPABASE_ANON_KEY = 'sb_publishable_-fGEvF8y7RQ_Ma9n3QSBgA_INBonjcc';
-
-        const { createClient } = supabase;
-        const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-        // ==========================================
-        // ২. UI ট্যাব লজিক
-        // ==========================================
-        let currentGame = 'ludo';
-        const tabs = document.querySelectorAll('.game-tab');
-        const title = document.getElementById('leaderboardTitle');
-
-        tabs.forEach(tab => {
-            tab.addEventListener('click', () => {
-                // রিসেট সব ট্যাব
-                tabs.forEach(t => {
-                    t.classList.remove('active-tab', 'text-white');
-                    t.classList.add('bg-gray-800/80', 'text-gray-300');
-                });
-                
-                // অ্যাক্টিভ ট্যাব সেট
-                tab.classList.remove('bg-gray-800/80', 'text-gray-300');
-                tab.classList.add('active-tab', 'text-white');
-
-                currentGame = tab.getAttribute('data-game');
-                title.innerHTML = `<span class="text-blue-500">//</span> ${tab.innerText.trim()} লিডারবোর্ড`;
-                fetchScores(currentGame);
-            });
-        });
-
-        // ==========================================
-        // ৩. ডেটা ফেচিং
-        // ==========================================
-        async function fetchScores(gameType) {
-            const tbody = document.getElementById('leaderboardBody');
-            tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-400 animate-pulse">ডেটা খোঁজা হচ্ছে...</td></tr>`;
-
-            const { data, error } = await supabaseClient
-                .from('matches') 
-                .select('*')
-                .order('id', { ascending: false })
-                .limit(10);
-
-            if (error) {
-                console.error("Error fetching data:", error);
-                tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-red-400 bg-red-400/10 border border-red-400/20 m-2 rounded-lg">ডেটা লোড এরর: ${error.message}</td></tr>`;
-                return;
-            }
-
-            if (!data || data.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="4" class="p-8 text-center text-gray-500 italic">এই গেমের জন্য এখনো কোনো স্কোর যোগ করা হয়নি।</td></tr>`;
-                return;
-            }
-
-            tbody.innerHTML = '';
-            data.forEach((row, index) => {
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-gray-800/40 transition-colors group";
-                
-                const playerName = row.player_name || row.participant_a || `Player ${index + 1}`;
-                const score = row.score !== undefined ? row.score : (row.score_a !== undefined ? row.score_a : 0);
-                const matchCount = row.match_count || row.round || 1;
-
-                // ১ম, ২য়, ৩য় স্থানের জন্য আলাদা রঙ
-                let rankColor = "text-gray-400";
-                if (index === 0) rankColor = "text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.8)]";
-                else if (index === 1) rankColor = "text-gray-300 drop-shadow-[0_0_8px_rgba(209,213,219,0.8)]";
-                else if (index === 2) rankColor = "text-amber-600 drop-shadow-[0_0_8px_rgba(217,119,6,0.8)]";
-
-                tr.innerHTML = `
-                    <td class="p-4 font-black gaming-font text-lg ${rankColor}">#${index + 1}</td>
-                    <td class="p-4 font-semibold text-gray-200 group-hover:text-blue-400 transition-colors">${playerName}</td>
-                    <td class="p-4 text-center text-gray-400 bg-gray-800/20 rounded-lg">${matchCount}</td>
-                    <td class="p-4 font-bold text-right text-green-400 gaming-font text-lg">${score}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        fetchScores('ludo');
-
-        // ==========================================
-        // ৪. লগইন সিস্টেম
-        // ==========================================
-        const loginBtn = document.getElementById('loginBtn');
-        const loginModal = document.getElementById('loginModal');
-        const closeModal = document.getElementById('closeModal');
-        const submitLogin = document.getElementById('submitLogin');
-        const authMessage = document.getElementById('authMessage');
-        const adminPanel = document.getElementById('adminPanel');
-
-        loginBtn.addEventListener('click', () => loginModal.classList.remove('hidden'));
-        closeModal.addEventListener('click', () => loginModal.classList.add('hidden'));
-
-        submitLogin.addEventListener('click', async () => {
-            const email = document.getElementById('email').value;
-            const password = document.getElementById('password').value;
-            authMessage.classList.add('hidden');
-            
-            const originalText = submitLogin.innerText;
-            submitLogin.innerText = "প্রসেস হচ্ছে...";
-            submitLogin.disabled = true;
-
-            const { data, error } = await supabaseClient.auth.signInWithPassword({
-                email: email,
-                password: password,
-            });
-
-            if (error) {
-                authMessage.innerText = error.message;
-                authMessage.classList.remove('hidden');
-                submitLogin.innerText = originalText;
-                submitLogin.disabled = false;
-            } else {
-                loginModal.classList.add('hidden');
-                loginBtn.innerText = "লগআউট";
-                loginBtn.classList.replace('text-blue-400', 'text-red-400');
-                loginBtn.classList.replace('border-blue-500', 'border-red-500');
-                loginBtn.classList.replace('bg-blue-600/20', 'bg-red-600/20');
-                loginBtn.classList.replace('hover:bg-blue-600/40', 'hover:bg-red-600/40');
-                
-                adminPanel.classList.remove('hidden');
-                submitLogin.innerText = originalText;
-                submitLogin.disabled = false;
-            }
-        });
-
-        loginBtn.addEventListener('click', async () => {
-            if (loginBtn.innerText === "লগআউট") {
-                await supabaseClient.auth.signOut();
-                window.location.reload();
-            }
-        });
-
-    </script>
-</body>
-</html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://rpelzhwazrltumnpvvdg.supabase.co wss://rpelzhwazrltumnpvvdg.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>ইভেন্ট প্ল্যাটফর্ম</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<style>
+:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--mute:#5b6b85;--line:#d5dde8;--acc:#f2a900;--acc-ink:#14213d}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1626;--card:#16233b;--ink:#eef2f8;--mute:#9bacc7;--line:#26385a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hind Siliguri',system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--ink);color:#fff;position:sticky;top:0}
+header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
+main{max-width:720px;margin:0 auto;padding:16px}
+h2{margin:8px 0 12px;font-size:24px}h3{margin:20px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;display:block;color:inherit;text-decoration:none}
+button,select,input{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+button{background:var(--acc);color:var(--acc-ink);border:0;font-weight:700;cursor:pointer}
+button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}button.red{background:#c0392b;color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.mute{color:var(--mute);font-size:14px}.hero{background:linear-gradient(135deg,var(--ink),#2c4a7c);color:#fff;border-radius:14px;padding:22px 18px;margin-bottom:14px}.hero h1{margin:0 0 4px;font-size:26px}.hero p{margin:0;opacity:.85}.tag.live{background:#1f9d55;color:#fff}.tag.upcoming{background:var(--acc);color:var(--acc-ink)}tr:first-child+tr td{background:rgba(242,169,0,.15)}.card{box-shadow:0 1px 2px rgba(20,33,61,.06)}.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line)}
+th:nth-child(2),td:nth-child(2){text-align:left}.wrap{overflow-x:auto}
+.score{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}input.n{width:64px;text-align:center}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head><body>
+<header><a href="#/">🏆 ইভেন্ট প্ল্যাটফর্ম</a><span id="nav"></span></header>
+<main id="app">লোড হচ্ছে...</main>
+<script>
+const sb=supabase.createClient('https://rpelzhwazrltumnpvvdg.supabase.co','sb_publishable_-fGEvF8y7RQ_Ma9n3QSBgA_INBonjcc');
+const app=document.getElementById('app'),$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GT={ludo:'লুডু',football:'ফুটবল',carrom:'ক্যারাম'},ST={upcoming:'আসন্ন',live:'চলছে',finished:'শেষ'},MS={scheduled:'নির্ধারিত',submitted:'জমা হয়েছে',confirmed:'নিশ্চিত'};
+let me=null,prof=null;
+async function run(p){const{error}=await p;if(error){alert(error.message);return false}return true}
+sb.auth.onAuthStateChange((_,s)=>setTimeout(()=>setUser(s?.user),0));
+window.onhashchange=route;
+async function setUser(u){me=u||null;prof=null;if(me){prof=(await sb.from('profiles').select('*').eq('id',me.id).single()).data}
+ $('#nav').innerHTML=me?`<span class="mute" style="color:#cbd5e6">${esc(prof?.display_name||'')}</span> ${prof?.role=='admin'?'<a href="#/admin" style="font-size:14px;margin:0 8px">অ্যাডমিন</a>':''}<button class="alt" style="color:#fff" onclick="sb.auth.signOut()">লগআউট</button>`:'<a href="#/login" style="font-size:15px">লগইন</a>';route()}
+function route(){const h=location.hash;if(h.startsWith('#/e/'))eventView(h.slice(4));else if(h=='#/login')loginView();else if(h=='#/admin')adminView();else home()}
+async function home(){
+ const{data}=await sb.from('events').select('*').order('created_at',{ascending:false});
+ const can=prof&&(prof.role=='admin'||prof.role=='organizer');
+ app.innerHTML='<div class="hero"><h1>খেলা হোক ন্যায্যভাবে</h1><p>লুডু, ফুটবল, ক্যারাম — সবার স্কোর এক জায়গায়, লাইভ।</p></div><h2>সব ইভেন্ট</h2>'+(can?`<div class="card"><b>নতুন ইভেন্ট</b><div class="row"><input id="en" maxlength="80" placeholder="ইভেন্টের নাম"><select id="eg">${Object.entries(GT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><select id="ef"><option value="league">লিগ</option><option value="knockout">নকআউট</option></select></div><div class="row"><input type="date" id="es"><input type="date" id="ee"><button onclick="newEvent()">ইভেন্ট তৈরি করুন</button></div></div>`:'')+
+ ((data||[]).map(e=>`<a class="card" href="#/e/${e.id}"><b>${esc(e.name)}</b><div class="row"><span class="tag">${GT[e.game_type]}</span><span class="tag ${e.status}">${ST[e.status]}</span><span class="mute">${e.start_date||''} ${e.end_date?'→ '+e.end_date:''}</span></div></a>`).join('')||'<p class="mute">এখনো কোনো ইভেন্ট নেই।</p>')}
+async function newEvent(){const name=$('#en').value.trim();if(!name)return alert('ইভেন্টের নাম দিন');
+ if(await run(sb.from('events').insert({organizer_id:me.id,name,game_type:$('#eg').value,format:$('#ef').value,start_date:$('#es').value||null,end_date:$('#ee').value||null})))home()}
+function loginView(){app.innerHTML=`<h2>লগইন / সাইন আপ</h2><div class="card"><div class="row"><input id="nm" maxlength="40" placeholder="আপনার নাম (সাইন আপের জন্য)"></div><div class="row"><input id="em" type="email" placeholder="ইমেইল"></div><div class="row"><input id="pw" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"></div><div class="row"><button onclick="auth('in')">লগইন করুন</button><button class="alt" onclick="auth('up')">নতুন অ্যাকাউন্ট খুলুন</button></div></div>`}
+async function auth(m){const email=$('#em').value.trim(),password=$('#pw').value;
+ const r=m=='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password,options:{data:{name:$('#nm').value.trim()}}});
+ if(r.error)return alert(r.error.message);
+ if(m=='up'&&!r.data.session)alert('ইমেইলে পাঠানো লিংকে ক্লিক করে যাচাই করুন, তারপর লগইন করুন।');else location.hash='#/'}
+async function adminView(){
+ if(prof?.role!='admin'){app.innerHTML='<p>শুধু অ্যাডমিনের জন্য।</p>';return}
+ const{data}=await sb.from('profiles').select('*').order('created_at');
+ app.innerHTML='<h2>ব্যবহারকারী</h2>'+data.map(u=>`<div class="card row"><b>${esc(u.display_name)}</b><select id="r${u.id}">${['player','organizer','admin'].map(r=>`<option ${u.role==r?'selected':''}>${r}</option>`).join('')}</select><button onclick="setRole('${u.id}')">সেভ করুন</button></div>`).join('')}
+async function setRole(id){if(await run(sb.from('profiles').update({role:$('#r'+id).value}).eq('id',id)))alert('সেভ হয়েছে')}
+async function eventView(id){
+ const[e,p,m]=await Promise.all([sb.from('events').select('*').eq('id',id).single(),sb.from('participants').select('*').eq('event_id',id).order('created_at'),sb.from('matches').select('*').eq('event_id',id).order('created_at')]);
+ if(!e.data){app.innerHTML='<p>ইভেন্ট পাওয়া যায়নি।</p>';return}
+ const ev=e.data,ps=p.data||[],ms=m.data||[],nm=Object.fromEntries(ps.map(x=>[x.id,x.name]));
+ const mine=me?ps.filter(x=>x.user_id==me.id).map(x=>x.id):[];
+ const manage=!!prof&&(prof.role=='admin'||ev.organizer_id==me.id);
+ const T={};ps.forEach(x=>T[x.id]={n:x.name,p:0,w:0,d:0,l:0,gf:0,ga:0,pt:0});
+ ms.filter(x=>x.status=='confirmed'&&x.score_a!=null&&x.score_b!=null).forEach(x=>{const a=T[x.participant_a],b=T[x.participant_b];if(!a||!b)return;
+  a.p++;b.p++;a.gf+=x.score_a;a.ga+=x.score_b;b.gf+=x.score_b;b.ga+=x.score_a;
+  if(x.score_a>x.score_b){a.w++;a.pt+=3;b.l++}else if(x.score_a<x.score_b){b.w++;b.pt+=3;a.l++}else{a.d++;b.d++;a.pt++;b.pt++}});
+ const rows=Object.values(T).sort((a,b)=>b.pt-a.pt||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
+ const opt=ps.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
+ let users=[];if(prof?.role=='admin')users=(await sb.from('profiles').select('id,display_name')).data||[];
+ app.innerHTML=`<h2>${esc(ev.name)}</h2><div class="row"><span class="tag">${GT[ev.game_type]}</span><span class="tag ${ev.status}">${ST[ev.status]}</span></div>
+ <h3>লিডারবোর্ড</h3><div class="card wrap"><table><tr><th>#</th><th>নাম</th><th>খেলা</th><th>জয়</th><th>ড্র</th><th>হার</th><th>+/−</th><th>পয়েন্ট</th></tr>
+ ${rows.map((r,i)=>`<tr><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td>${esc(r.n)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf-r.ga}</td><td><b>${r.pt}</b></td></tr>`).join('')||'<tr><td colspan="8" class="mute">এখনো কেউ নেই</td></tr>'}</table></div>
+ <h3>ম্যাচ</h3>${ms.map(x=>{const own=mine.includes(x.participant_a)||mine.includes(x.participant_b),edit=(own&&x.status!='confirmed')||manage;
+  return`<div class="card"><div class="mute">${esc(x.round||'')} · ${MS[x.status]}</div><div class="row"><b>${esc(nm[x.participant_a])}</b><span class="score">${x.score_a??'-'} : ${x.score_b??'-'}</span><b>${esc(nm[x.participant_b])}</b></div>
+  ${edit?`<div class="row"><input class="n" id="a${x.id}" type="number" min="0" max="999" value="${x.score_a??0}"><input class="n" id="b${x.id}" type="number" min="0" max="999" value="${x.score_b??0}">${manage?`<button onclick="confirmScore('${x.id}')">নিশ্চিত করুন</button><button class="red" onclick="delMatch('${x.id}')">মুছুন</button>`:`<button onclick="submitScore('${x.id}')">স্কোর জমা দিন</button>`}</div>`:''}</div>`}).join('')||'<p class="mute">এখনো কোনো ম্যাচ নেই।</p>'}
+ ${manage?`<h3>পরিচালনা</h3><div class="card"><b>অংশগ্রহণকারী যোগ করুন</b><div class="row"><input id="pn" maxlength="60" placeholder="টিম/খেলোয়াড়ের নাম">${users.length?`<select id="pu"><option value="">অ্যাকাউন্ট যুক্ত নয়</option>${users.map(u=>`<option value="${u.id}">${esc(u.display_name)}</option>`).join('')}</select>`:''}<button onclick="addPart('${id}')">যোগ করুন</button></div></div>
+ <div class="card"><b>ম্যাচ যোগ করুন</b><div class="row"><input id="mr" maxlength="40" placeholder="রাউন্ড (যেমন: গ্রুপ ১)"><select id="ma">${opt}</select><select id="mb">${opt}</select><button onclick="addMatch('${id}')">যোগ করুন</button></div></div>
+ <div class="card row"><b>অবস্থা</b><select onchange="setStatus('${id}',this.value)">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${ev.status==k?'selected':''}>${v}</option>`).join('')}</select><button class="red" onclick="delEvent('${id}')">ইভেন্ট মুছুন</button></div>`:''}`}
+async function submitScore(id){if(await run(sb.rpc('submit_score',{p_match:id,p_a:+$('#a'+id).value,p_b:+$('#b'+id).value})))route()}
+async function confirmScore(id){if(await run(sb.from('matches').update({score_a:+$('#a'+id).value,score_b:+$('#b'+id).value,status:'confirmed'}).eq('id',id)))route()}
+async function delMatch(id){if(confirm('ম্যাচটি মুছবেন?')&&await run(sb.from('matches').delete().eq('id',id)))route()}
+async function addPart(eid){const name=$('#pn').value.trim();if(!name)return;if(await run(sb.from('participants').insert({event_id:eid,name,user_id:$('#pu')?.value||null})))route()}
+async function addMatch(eid){const a=$('#ma').value,b=$('#mb').value;if(!a||!b||a==b)return alert('দুটি আলাদা টিম বাছুন');if(await run(sb.from('matches').insert({event_id:eid,round:$('#mr').value.trim(),participant_a:a,participant_b:b})))route()}
+async function setStatus(eid,v){await run(sb.from('events').update({status:v}).eq('id',eid))}
+async function delEvent(eid){if(confirm('পুরো ইভেন্ট মুছবেন?')&&await run(sb.from('events').delete().eq('id',eid)))location.hash='#/'}
+</script></body></html>
