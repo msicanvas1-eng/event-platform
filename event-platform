@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameVerse - Multi-Event Platform</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Supabase JS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+    <!-- Header -->
+    <header class="bg-gray-800 p-4 shadow-md flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-blue-400">GameVerse 🎮</h1>
+        <button id="loginBtn" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded text-sm font-semibold">Login / Sign Up</button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="p-4 max-w-4xl mx-auto">
+        
+        <!-- Game Tabs -->
+        <div class="flex space-x-2 mb-6 overflow-x-auto pb-2">
+            <button class="game-tab bg-blue-600 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap" data-game="ludo">লুডু (Ludo)</button>
+            <button class="game-tab bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap" data-game="freefire">ফ্রি ফায়ার (Free Fire)</button>
+            <button class="game-tab bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-full text-sm font-semibold whitespace-nowrap" data-game="crash">ক্র্যাশ (Crash)</button>
+        </div>
+
+        <!-- Leaderboard Section -->
+        <div class="bg-gray-800 rounded-lg shadow-lg overflow-hidden">
+            <div class="p-4 border-b border-gray-700 flex justify-between items-center">
+                <h2 class="text-xl font-bold" id="leaderboardTitle">লুডু লিডারবোর্ড</h2>
+                <span class="text-xs text-gray-400">Live Update</span>
+            </div>
+            
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-gray-700 text-gray-300 text-sm">
+                            <th class="p-3">র‍্যাংক</th>
+                            <th class="p-3">প্লেয়ারের নাম</th>
+                            <th class="p-3">ম্যাচ</th>
+                            <th class="p-3">স্কোর</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <!-- ডেটা এখানে জাভাস্ক্রিপ্ট দিয়ে লোড হবে -->
+                        <tr>
+                            <td colspan="4" class="p-4 text-center text-gray-400">লোড হচ্ছে...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Admin Panel (শুধুমাত্র লগইন করা অ্যাডমিনদের জন্য দেখা যাবে) -->
+        <div id="adminPanel" class="mt-8 bg-gray-800 rounded-lg shadow-lg p-4 hidden">
+            <h2 class="text-xl font-bold text-green-400 mb-4">অ্যাডমিন প্যানেল</h2>
+            <p class="text-sm text-gray-400 mb-4">এখান থেকে আপনি নতুন ইভেন্ট তৈরি করতে পারবেন। (কোডটি ডেমো, ডেটাবেসে সেভ হতে হলে আলাদা ফাংশন লাগবে)</p>
+            <button class="bg-green-600 hover:bg-green-700 px-4 py-2 rounded text-sm font-semibold">নতুন ইভেন্ট তৈরি করুন</button>
+        </div>
+
+    </main>
+
+    <!-- Login Modal (লগইন পপআপ) -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center hidden">
+        <div class="bg-gray-800 p-6 rounded-lg shadow-xl w-11/12 max-w-sm">
+            <h2 class="text-xl font-bold mb-4">লগইন / সাইন আপ</h2>
+            <input type="email" id="email" placeholder="ইমেইল" class="w-full bg-gray-700 text-white p-2 rounded mb-3 outline-none focus:ring-2 focus:ring-blue-500">
+            <input type="password" id="password" placeholder="পাসওয়ার্ড" class="w-full bg-gray-700 text-white p-2 rounded mb-4 outline-none focus:ring-2 focus:ring-blue-500">
+            <div class="flex justify-between">
+                <button id="closeModal" class="text-gray-400 hover:text-white">বাতিল</button>
+                <button id="submitLogin" class="bg-blue-600 hover:bg-blue-700 px-4 py-2 rounded font-semibold">লগইন</button>
+            </div>
+            <p id="authMessage" class="text-sm text-red-400 mt-2 hidden"></p>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // ১. এখানে তোমার Supabase URL এবং Key বসাও
+        // ==========================================
+        const SUPABASE_URL = 'rpelzhwazrltumnpvvdg'; 
+        const SUPABASE_ANON_KEY = 'sb_publishable_-fGEvF8y7RQ_Ma9n3QSBgA_INBonjcc';
+
+        // Supabase ক্লায়েন্ট ইনিশিয়ালাইজ করা
+        const { createClient } = supabase;
+        const supabaseClient = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ==========================================
+        // ২. UI ট্যাব পরিবর্তন করার লজিক
+        // ==========================================
+        let currentGame = 'ludo';
+        const tabs = document.querySelectorAll('.game-tab');
+        const title = document.getElementById('leaderboardTitle');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // সব ট্যাবের কালার রিসেট করা
+                tabs.forEach(t => {
+                    t.classList.remove('bg-blue-600');
+                    t.classList.add('bg-gray-700');
+                });
+                // ক্লিক করা ট্যাবের কালার পরিবর্তন
+                tab.classList.remove('bg-gray-700');
+                tab.classList.add('bg-blue-600');
+
+                currentGame = tab.getAttribute('data-game');
+                title.innerText = tab.innerText + " লিডারবোর্ড";
+                fetchScores(currentGame);
+            });
+        });
+
+        // ==========================================
+        // ৩. ডেটাবেস থেকে স্কোর নিয়ে আসা (Fetch)
+        // ==========================================
+        async function fetchScores(gameType) {
+            const tbody = document.getElementById('leaderboardBody');
+            tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-gray-400">লোড হচ্ছে...</td></tr>`;
+
+            // নোট: এখানে আমরা ধরে নিচ্ছি তোমার ডেটাবেসে 'matches' নামে একটি টেবিল আছে
+            // যেখানে 'game_type' এবং 'score' কলাম আছে।
+            const { data, error } = await supabaseClient
+                .from('matches') 
+                .select('*')
+                .eq('game_type', gameType)
+                .order('score', { ascending: false })
+                .limit(10);
+
+            if (error) {
+                console.error("Error fetching data:", error);
+                tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-red-400">ডেটা লোড করতে সমস্যা হয়েছে। (ডেটাবেস টেবিল চেক করুন)</td></tr>`;
+                return;
+            }
+
+            if (data.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="p-4 text-center text-gray-400">এই গেমের জন্য এখনো কোনো স্কোর নেই।</td></tr>`;
+                return;
+            }
+
+            // ডেটা টেবিলে দেখানো
+            tbody.innerHTML = '';
+            data.forEach((row, index) => {
+                const tr = document.createElement('tr');
+                tr.className = "border-b border-gray-700 hover:bg-gray-750";
+                tr.innerHTML = `
+                    <td class="p-3 font-bold text-yellow-400">#${index + 1}</td>
+                    <td class="p-3">${row.player_name || 'Unknown'}</td>
+                    <td class="p-3">${row.match_count || 1}</td>
+                    <td class="p-3 font-semibold text-green-400">${row.score}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // পেজ লোড হলে প্রথমেই লুডুর স্কোর দেখাবে
+        fetchScores('ludo');
+
+        // ==========================================
+        // ৪. লগইন সিস্টেম (Supabase Auth)
+        // ==========================================
+        const loginBtn = document.getElementById('loginBtn');
+        const loginModal = document.getElementById('loginModal');
+        const closeModal = document.getElementById('closeModal');
+        const submitLogin = document.getElementById('submitLogin');
+        const authMessage = document.getElementById('authMessage');
+        const adminPanel = document.getElementById('adminPanel');
+
+        // পপআপ ওপেন/ক্লোজ
+        loginBtn.addEventListener('click', () => loginModal.classList.remove('hidden'));
+        closeModal.addEventListener('click', () => loginModal.classList.add('hidden'));
+
+        // লগইন বাটনে ক্লিক করলে
+        submitLogin.addEventListener('click', async () => {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            authMessage.classList.add('hidden');
+            submitLogin.innerText = "অপেক্ষা করুন...";
+
+            // Supabase Auth দিয়ে লগইন
+            const { data, error } = await supabaseClient.auth.signInWithPassword({
+                email: email,
+                password: password,
+            });
+
+            if (error) {
+                authMessage.innerText = error.message;
+                authMessage.classList.remove('hidden');
+                submitLogin.innerText = "লগইন";
+            } else {
+                // লগইন সফল হলে
+                loginModal.classList.add('hidden');
+                loginBtn.innerText = "লগআউট";
+                loginBtn.classList.replace('bg-blue-600', 'bg-red-600');
+                
+                // অ্যাডমিন প্যানেল দেখানো (এখানে আমরা ডেমো হিসেবে সব লগইন করা ইউজারকে অ্যাডমিন দেখাচ্ছি)
+                // আসল প্রজেক্টে এটা ডেটাবেস থেকে চেক করতে হবে।
+                adminPanel.classList.remove('hidden');
+                alert("সফলভাবে লগইন হয়েছে!");
+            }
+        });
+
+        // লগআউট লজিক
+        loginBtn.addEventListener('click', async () => {
+            if (loginBtn.innerText === "লগআউট") {
+                await supabaseClient.auth.signOut();
+                window.location.reload(); // পেজ রিফ্রেশ করলে সব রিসেট হবে
+            }
+        });
+
+    </script>
+</body>
+</html>
