@@ -1,113 +1,945 @@
 <!DOCTYPE html>
-<html lang="bn"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://rpelzhwazrltumnpvvdg.supabase.co wss://rpelzhwazrltumnpvvdg.supabase.co; img-src 'self' data:; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="no-referrer">
-<title>ইভেন্ট প্ল্যাটফর্ম</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ঘুমের বাড়ি লুডু লিগ ২০২৬ইং</title>
 <style>
-:root{--bg:#eef2f6;--card:#fff;--ink:#14213d;--mute:#5b6b85;--line:#d5dde8;--acc:#f2a900;--acc-ink:#14213d}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1626;--card:#16233b;--ink:#eef2f8;--mute:#9bacc7;--line:#26385a}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Hind Siliguri',system-ui,sans-serif}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--ink);color:#fff;position:sticky;top:0}
-header a{color:#fff;text-decoration:none;font-weight:700;font-size:18px}
-main{max-width:720px;margin:0 auto;padding:16px}
-h2{margin:8px 0 12px;font-size:24px}h3{margin:20px 0 8px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:10px 0;display:block;color:inherit;text-decoration:none}
-button,select,input{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
-button{background:var(--acc);color:var(--acc-ink);border:0;font-weight:700;cursor:pointer}
-button.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}button.red{background:#c0392b;color:#fff}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
-.mute{color:var(--mute);font-size:14px}.hero{background:linear-gradient(135deg,var(--ink),#2c4a7c);color:#fff;border-radius:14px;padding:22px 18px;margin-bottom:14px}.hero h1{margin:0 0 4px;font-size:26px}.hero p{margin:0;opacity:.85}.tag.live{background:#1f9d55;color:#fff}.tag.upcoming{background:var(--acc);color:var(--acc-ink)}tr:first-child+tr td{background:rgba(242,169,0,.15)}.card{box-shadow:0 1px 2px rgba(20,33,61,.06)}.tag{font-size:13px;padding:2px 8px;border-radius:99px;background:var(--line)}
-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:7px 6px;text-align:center;border-bottom:1px solid var(--line)}
-th:nth-child(2),td:nth-child(2){text-align:left}.wrap{overflow-x:auto}
-.score{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}input.n{width:64px;text-align:center}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-:root{--bg:#f1f4f9;--card:#fff;--ink:#0f1b33;--mute:#62708a;--line:#e0e6f0;--acc:#f5a623;--acc-ink:#1b1200;--navy:#0f1b33}
-@media(prefers-color-scheme:dark){:root{--bg:#0a1222;--card:#121f38;--ink:#edf2fb;--mute:#93a3c0;--line:#223256}}
-body{background:radial-gradient(900px 400px at 10% -10%,rgba(245,166,35,.14),transparent),var(--bg);min-height:100vh}
-header{background:rgba(15,27,51,.94);backdrop-filter:blur(10px);box-shadow:0 2px 12px rgba(0,0,0,.25);z-index:10}
-main{max-width:760px;padding:18px 16px 60px}
-.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0f1b33 0%,#1e3a6e 60%,#12a594 140%);padding:30px 22px;border-radius:20px;box-shadow:0 12px 30px rgba(15,27,51,.25)}
-.hero:after{content:"⚽ 🎲 🎯";position:absolute;right:14px;bottom:6px;font-size:34px;opacity:.28;letter-spacing:8px}
-.hero h1{font-size:30px;line-height:1.25}
-h2{font-size:22px;display:flex;align-items:center;gap:8px}
-h2:before{content:"";width:5px;height:22px;border-radius:3px;background:var(--acc)}
-.card{border-radius:16px;padding:14px 16px;transition:transform .15s,box-shadow .15s}
-a.card{border-left:5px solid var(--line)}
-a.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,27,51,.16)}
-a.card:has(.tag.live){border-left-color:#1f9d55}
-a.card:has(.tag.upcoming){border-left-color:var(--acc)}
-.tag{font-weight:600;padding:3px 10px}
-button{border-radius:999px;padding:10px 18px;box-shadow:0 2px 6px rgba(245,166,35,.35)}
-button:active{transform:scale(.97)}
-button.alt,button.red{box-shadow:none}
-input,select{border-radius:12px;background:var(--bg)}
-input:focus,select:focus{border-color:var(--acc)}
-th{font-size:13px;color:var(--mute);font-weight:600}
-tr:nth-child(even) td{background:rgba(98,112,138,.07)}
-tr:first-child+tr td{background:rgba(245,166,35,.2);font-weight:700}
-.score{background:var(--navy);color:var(--acc);padding:2px 14px;border-radius:10px;letter-spacing:2px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.3)}
-</style></head><body>
-<header><a href="#/">🏆 ইভেন্ট প্ল্যাটফর্ম</a><span id="nav"></span></header>
-<main id="app">লোড হচ্ছে...</main>
+:root{
+  --navy:#071c2d;
+  --blue:#102c40;
+  --lime:#c5f36a;
+  --muted:#687b89;
+  --bg:#f3f6f8;
+  --ink:#132536;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Hind Siliguri","Noto Sans Bengali",Arial,sans-serif;
+  line-height:1.55;
+  font-size:15px;
+}
+header{
+  background:var(--navy);
+  color:#fff;
+  padding:14px max(5%,calc((100% - 1100px)/2));
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  position:sticky;
+  top:0;
+  z-index:30;
+}
+.brand{font-weight:800;letter-spacing:.3px;font-size:18px}
+.brand small{display:block;color:#a9bbc8;font-size:11px;letter-spacing:.8px;margin-top:2px;font-weight:500}
+nav{display:flex;gap:6px;flex-wrap:wrap}
+button{
+  border:0;
+  border-radius:7px;
+  padding:8px 12px;
+  cursor:pointer;
+  font-weight:700;
+  background:#18374c;
+  color:#fff;
+  font-family:inherit;
+  font-size:13.5px;
+  transition:0.2s;
+  touch-action:manipulation;
+}
+button.active,button:hover{background:var(--lime);color:#102a1b}
+main{max-width:1100px;margin:20px auto;padding:0 16px}
+.hero{background:linear-gradient(120deg,#102c40,#071c2d);color:#fff;padding:26px 24px;border-radius:16px;overflow:hidden}
+.kicker{color:var(--lime);font-weight:700;font-size:11.5px;letter-spacing:1px;text-transform:uppercase}
+.hero h1{font-size:clamp(22px,3.8vw,34px);max-width:680px;margin:8px 0;line-height:1.25;font-weight:800}
+.hero p{color:#d0dfe8;margin:5px 0;font-size:14.5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat,.panel,.match,.team{background:#fff;border-radius:12px;padding:15px;box-shadow:0 3px 14px #0b26340d}
+.stat{text-align:center}
+.stat b{display:block;font-size:24px;color:#102c40}
+.stat span,.muted{color:var(--muted);font-size:13.5px}
+.section{margin:22px 0}
+.section h2{font-size:19px;margin:0 0 10px;line-height:1.3;font-weight:800}
+.section h3{font-size:16.5px;margin:0 0 6px;line-height:1.35;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.teams{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.team{text-align:center;font-weight:700;font-size:15px}
+.crest{width:60px;height:60px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;overflow:hidden;border:2px solid #e2e8f0;background:#f8fafc}
+.crest img{width:100%;height:100%;object-fit:cover;display:block}
+.mini-logo{width:30px;height:30px;border-radius:50%;object-fit:cover;vertical-align:middle;border:1.5px solid #cbd5e1;flex-shrink:0}
+.team-inline{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;font-size:14.5px}
+.team-stack{display:flex;flex-direction:column;align-items:center;gap:5px;flex:1}
+.team-stack img{width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #e2e8f0}
+.team-stack strong{font-size:15px}
+.match{margin:10px 0}
+.matchtop{display:flex;justify-content:space-between;color:var(--muted);font-size:12.5px;gap:8px;flex-wrap:wrap;align-items:center}
+.versus{display:flex;align-items:center;justify-content:space-between;text-align:center;gap:8px;margin:12px 0}
+.score{font-size:15px;font-weight:800;min-width:76px;color:#102c40;background:#f1f5f9;padding:5px 9px;border-radius:8px}
+.score.done{background:#e9f6d7;color:#234412;font-size:13.5px}
+.tag{font-size:11.5px;background:#e9f6d7;color:#31551b;padding:4px 10px;border-radius:16px;font-weight:700}
+.tag.live{background:#fef3c7;color:#92400e}
+.tag.locked{background:#fee2e2;color:#991b1b}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 3px 14px #0b26340d}
+th,td{text-align:left;padding:10px 9px;border-bottom:1px solid #edf0f2;font-size:13.5px}
+th{background:#102c40;color:#fff;font-size:13.5px}
+tr.qual-row{background:#f2fbe4}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.btn-win{background:#102c40;color:#fff;padding:7px 11px;font-size:12.5px;border-radius:7px}
+.btn-win.selected{background:#28734b;color:#fff}
+.btn-draw.selected{background:#b5830d;color:#fff}
+.btn-lime{background:var(--lime);color:#102a1b}
+.btn-danger{background:#9b3434;color:#fff}
+.btn-upload{background:#0f766e;color:#fff;padding:7px 10px;font-size:12px;border-radius:7px;display:inline-flex;align-items:center;gap:4px;cursor:pointer;font-weight:700}
+.notice{background:#e9f6d7;color:#234412;padding:9px 13px;border-radius:10px;font-size:13.5px;font-weight:600;margin-bottom:12px}
+.lock-box,.logo-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:16px;margin-top:14px}
+.pin-input,.url-input,.name-input,.group-select{padding:8px 11px;border:1.5px solid #cbd5e1;border-radius:7px;font-size:14px;font-family:inherit;background:#fff;color:#132536}
+.pin-input:focus,.url-input:focus,.name-input:focus,.group-select:focus{outline:none;border-color:#102c40}
+.pin-input{max-width:230px;width:100%}
+.name-input{max-width:170px;width:100%}
+.url-input{flex:1;min-width:150px}
+.logo-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed #e2e8f0}
+.logo-row:last-child{border-bottom:0}
+footer{background:var(--navy);color:#b5c9d7;padding:20px;text-align:center;margin-top:36px;font-size:12.5px}
+.hidden{display:none !important}
+@media(max-width:750px){
+  .teams{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:650px){
+  body{font-size:14px}
+  header{padding:12px 14px}
+  .brand{font-size:16.5px}
+  main{padding:0 12px;margin:14px auto}
+  .hero{padding:20px 16px}
+  .hero h1{font-size:22px}
+  .hero p{font-size:13px}
+  .section h2{font-size:17px}
+  .section h3{font-size:15px}
+  .stat span,.muted,.matchtop,.notice,footer{font-size:12px}
+  .stats{grid-template-columns:repeat(3,1fr);gap:8px}
+  .stat{padding:10px 6px}
+  .stat b{font-size:20px}
+  .grid{grid-template-columns:1fr}
+  nav button{padding:7px 9px;font-size:12px}
+  th,td{font-size:12.5px;padding:9px 7px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">🎲 ঘুমের বাড়ি লুডু লিগ<small>ঘুমের বাড়ি · লুডু প্রতিযোগিতা · ২০২৬ইং</small></div>
+  <nav id="mainNav">
+    <button type="button" class="active" data-tab="home" onclick="show('home',this)">হোম</button>
+    <button type="button" data-tab="teams" onclick="show('teams',this)">দলসমূহ</button>
+    <button type="button" data-tab="matches" onclick="show('matches',this)">ম্যাচ</button>
+    <button type="button" data-tab="table" onclick="show('table',this)">পয়েন্ট টেবিল</button>
+    <button type="button" data-tab="admin" onclick="show('admin',this)">অ্যাডমিন</button>
+  </nav>
+</header>
+
+<main>
+  <section id="home">
+    <div class="hero">
+      <div class="kicker">ঘুমের বাড়ি লুডু লিগ · সিজন ২০২৬ইং</div>
+      <h1>এক বোর্ড. এক ছক্কা. এক চ্যাম্পিয়ন.</h1>
+      <p>খেলা শুরু: ৩ ডিসেম্বর ২০২৬ ইং · রাত ১০:০০ বাংলাদেশ সময় | সন্ধ্যা ৭:০০ সৌদি সময়</p>
+      <p>🎲 গ্রুপ পর্ব ও প্লে-অফ · সিজন ২০২৬ইং</p>
+    </div>
+
+    <div class="notice" style="margin-top:14px">✅ GitHub Pages লাইভ ওয়েবসাইট সক্রিয় · অ্যাডমিন প্যানেল থেকে নাম, ছবি ও ফলাফল আপডেট করা যাবে।</div>
+
+    <div class="section">
+      <h2>সম্পন্ন ম্যাচের ফলাফল</h2>
+      <div id="prevMatchesBox"></div>
+    </div>
+
+    <div class="section">
+      <h2 id="dayMatchesTitle">নির্ধারিত দিনের ম্যাচসূচি</h2>
+      <div id="dayMatchesBox"></div>
+    </div>
+
+    <div class="section">
+      <h2>শীর্ষ দলসমূহ</h2>
+      <div class="grid" id="topTeamsBox"></div>
+    </div>
+
+    <div class="section">
+      <h2>টুর্নামেন্ট সারসংক্ষেপ</h2>
+      <div class="stats">
+        <div class="stat"><b id="statPlayers">১৬</b><span>অংশগ্রহণকারী দল</span></div>
+        <div class="stat"><b id="statTotalMatches">২৮</b><span>মোট ম্যাচ</span></div>
+        <div class="stat"><b id="statDoneMatches">০০</b><span>সম্পন্ন ম্যাচ</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="teams" class="hidden">
+    <h2>অংশগ্রহণকারী দল (৪ গ্রুপ)</h2>
+    <div class="teams" id="teamsGrid"></div>
+    <p class="muted" style="margin-top:10px">প্রতিটি গ্রুপ থেকে শীর্ষ ১ জন করে মোট ৪ জন খেলোয়াড় প্লে-অফে অংশ নেবেন।</p>
+  </section>
+
+  <section id="matches" class="hidden">
+    <h2>সম্পূর্ণ ম্যাচসূচি ও ফলাফল (৩ ডিসেম্বর ২০২৬ থেকে)</h2>
+    <div id="matchesList"></div>
+  </section>
+
+  <section id="table" class="hidden">
+    <h2>পয়েন্ট টেবিল (গ্রুপ ক, খ, গ, ঘ)</h2>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>দল / খেলোয়াড়</th>
+            <th>গ্রুপ</th>
+            <th>ম্যাচ</th>
+            <th>জয়</th>
+            <th>ড্র</th>
+            <th>হার</th>
+            <th>পয়েন্ট</th>
+          </tr>
+        </thead>
+        <tbody id="pointsTableBody"></tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:8px">জয় = ২ পয়েন্ট · ড্র = ১ পয়েন্ট · হার = ০ পয়েন্ট · সবুজ সারির শীর্ষ দলগুলো প্লে-অফে অগ্রসর হবে।</p>
+  </section>
+
+  <section id="admin" class="hidden">
+    <h2>অ্যাডমিন প্যানেল</h2>
+    <div class="panel">
+      <span class="tag locked" id="adminLockTag">🔒 লক করা আছে</span>
+      <h3 style="margin:10px 0 4px">নাম, লোগো ও ম্যাচ ফলাফল পরিচালনা</h3>
+      <p class="muted">নাম লিখলে বা ছবি দিলে সাথে সাথেই সব জায়গায় আপডেট হয়ে যাবে।</p>
+
+      <div id="adminLoginBox" class="lock-box">
+        <label for="adminPinInput" style="display:block;font-weight:700;font-size:14.5px;margin-bottom:6px">অ্যাডমিন পাসওয়ার্ড দিন:</label>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <input type="password" id="adminPinInput" autocomplete="off" class="pin-input" placeholder="পাসওয়ার্ড দিন">
+          <button type="button" id="unlockSubmitBtn" class="btn-lime" onclick="verifyAdminPin()">আনলক করুন</button>
+        </div>
+        <div id="pinError" class="muted" style="color:#9b3434;font-weight:700;margin-top:6px"></div>
+      </div>
+
+      <div id="adminPanelContent" class="hidden">
+        <div class="admin-actions">
+          <button type="button" class="btn-danger" onclick="resetLocalResults()">লোকাল ডাটা রিসেট</button>
+          <button type="button" class="btn-win" onclick="lockAdmin()">🔒 প্যানেল লক করুন</button>
+        </div>
+
+        <div class="logo-box">
+          <h3>➕ নতুন দল বা খেলোয়াড় যুক্ত করুন</h3>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="text" id="newTeamNameInput" class="name-input" placeholder="নতুন নাম লিখুন">
+            <select id="newTeamGroupSelect" class="group-select">
+              <option value="ক">গ্রুপ ক</option>
+              <option value="খ">গ্রুপ খ</option>
+              <option value="গ">গ্রুপ গ</option>
+              <option value="ঘ">গ্রুপ ঘ</option>
+            </select>
+            <button type="button" class="btn-lime" onclick="addNewTeam()">যুক্ত করুন</button>
+          </div>
+          <div id="addTeamMsg" class="muted" style="color:#28734b;font-weight:700;margin-top:6px"></div>
+        </div>
+
+        <div class="logo-box">
+          <h3>✏️ নাম পরিবর্তন ও 🖼️ লোগো/ছবি যুক্ত করুন</h3>
+          <p class="muted" style="margin:0 0 10px">নাম লিখলে বা <b>ছবি বাছুন</b> চাপলেই অটোমেটিক আপডেট হবে।</p>
+          <div id="teamLogoEditor"></div>
+          <div class="admin-actions" style="margin-top:12px">
+            <button type="button" class="btn-lime" onclick="saveTeamsAndLogos(true)">💾 সেভ নিশ্চিত করুন</button>
+            <button type="button" class="btn-danger" onclick="clearTeamLogos()">সব কাস্টম ছবি মুছুন</button>
+          </div>
+          <div id="logoSaveMsg" class="muted" style="color:#28734b;font-weight:700;margin-top:6px"></div>
+        </div>
+
+        <div id="adminMatchesList" style="margin-top:16px"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  ঘুমের বাড়ি 🏦 লুডু লিগ ২০২৬ইং · শুরু: ৩ ডিসেম্বর ২০২৬ · রাত ১০:০০ (BD) / সন্ধ্যা ৭:০০ (KSA)<br>
+  ALL RIGHTS RESERVED
+</footer>
+
 <script>
-const sb=supabase.createClient('https://rpelzhwazrltumnpvvdg.supabase.co','sb_publishable_-fGEvF8y7RQ_Ma9n3QSBgA_INBonjcc');
-const app=document.getElementById('app'),$=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const GT={ludo:'লুডু',football:'ফুটবল',carrom:'ক্যারাম'},ST={upcoming:'আসন্ন',live:'চলছে',finished:'শেষ'},MS={scheduled:'নির্ধারিত',submitted:'জমা হয়েছে',confirmed:'নিশ্চিত'};
-let me=null,prof=null;
-async function run(p){const{error}=await p;if(error){alert(error.message);return false}return true}
-sb.auth.onAuthStateChange((_,s)=>setTimeout(()=>setUser(s?.user),0));
-window.onhashchange=route;
-async function setUser(u){me=u||null;prof=null;if(me){prof=(await sb.from('profiles').select('*').eq('id',me.id).single()).data}
- $('#nav').innerHTML=me?`<span class="mute" style="color:#cbd5e6">${esc(prof?.display_name||'')}</span> ${prof?.role=='admin'?'<a href="#/admin" style="font-size:14px;margin:0 8px">অ্যাডমিন</a>':''}<button class="alt" style="color:#fff" onclick="sb.auth.signOut()">লগআউট</button>`:'<a href="#/login" style="font-size:15px">লগইন</a>';route()}
-function route(){const h=location.hash;if(h.startsWith('#/e/'))eventView(h.slice(4));else if(h=='#/login')loginView();else if(h=='#/admin')adminView();else home()}
-async function home(){
- const{data}=await sb.from('events').select('*').order('created_at',{ascending:false});
- const can=prof&&(prof.role=='admin'||prof.role=='organizer');
- app.innerHTML='<div class="hero"><h1>খেলা হোক ন্যায্যভাবে</h1><p>লুডু, ফুটবল, ক্যারাম — সবার স্কোর এক জায়গায়, লাইভ।</p></div><h2>সব ইভেন্ট</h2>'+(can?`<div class="card"><b>নতুন ইভেন্ট</b><div class="row"><input id="en" maxlength="80" placeholder="ইভেন্টের নাম"><select id="eg">${Object.entries(GT).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select><select id="ef"><option value="league">লিগ</option><option value="knockout">নকআউট</option></select></div><div class="row"><input type="date" id="es"><input type="date" id="ee"><button onclick="newEvent()">ইভেন্ট তৈরি করুন</button></div></div>`:'')+
- ((data||[]).map(e=>`<a class="card" href="#/e/${e.id}"><b>${esc(e.name)}</b><div class="row"><span class="tag">${GT[e.game_type]}</span><span class="tag ${e.status}">${ST[e.status]}</span><span class="mute">${e.start_date||''} ${e.end_date?'→ '+e.end_date:''}</span></div></a>`).join('')||'<p class="mute">এখনো কোনো ইভেন্ট নেই।</p>')}
-async function newEvent(){const name=$('#en').value.trim();if(!name)return alert('ইভেন্টের নাম দিন');
- if(await run(sb.from('events').insert({organizer_id:me.id,name,game_type:$('#eg').value,format:$('#ef').value,start_date:$('#es').value||null,end_date:$('#ee').value||null})))home()}
-function loginView(){app.innerHTML=`<h2>লগইন / সাইন আপ</h2><div class="card"><div class="row"><input id="nm" maxlength="40" placeholder="আপনার নাম (সাইন আপের জন্য)"></div><div class="row"><input id="em" type="email" placeholder="ইমেইল"></div><div class="row"><input id="pw" type="password" placeholder="পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)"></div><div class="row"><button onclick="auth('in')">লগইন করুন</button><button class="alt" onclick="auth('up')">নতুন অ্যাকাউন্ট খুলুন</button></div></div>`}
-async function auth(m){const email=$('#em').value.trim(),password=$('#pw').value;
- const r=m=='in'?await sb.auth.signInWithPassword({email,password}):await sb.auth.signUp({email,password,options:{data:{name:$('#nm').value.trim()}}});
- if(r.error)return alert(r.error.message);
- if(m=='up'&&!r.data.session)alert('ইমেইলে পাঠানো লিংকে ক্লিক করে যাচাই করুন, তারপর লগইন করুন।');else location.hash='#/'}
-async function adminView(){
- if(prof?.role!='admin'){app.innerHTML='<p>শুধু অ্যাডমিনের জন্য।</p>';return}
- const{data}=await sb.from('profiles').select('*').order('created_at');
- app.innerHTML='<h2>ব্যবহারকারী</h2>'+data.map(u=>`<div class="card row"><b>${esc(u.display_name)}</b><select id="r${u.id}">${['player','organizer','admin'].map(r=>`<option ${u.role==r?'selected':''}>${r}</option>`).join('')}</select><button onclick="setRole('${u.id}')">সেভ করুন</button></div>`).join('')}
-async function setRole(id){if(await run(sb.from('profiles').update({role:$('#r'+id).value}).eq('id',id)))alert('সেভ হয়েছে')}
-async function eventView(id){
- const[e,p,m]=await Promise.all([sb.from('events').select('*').eq('id',id).single(),sb.from('participants').select('*').eq('event_id',id).order('created_at'),sb.from('matches').select('*').eq('event_id',id).order('created_at')]);
- if(!e.data){app.innerHTML='<p>ইভেন্ট পাওয়া যায়নি।</p>';return}
- const ev=e.data,ps=p.data||[],ms=m.data||[],nm=Object.fromEntries(ps.map(x=>[x.id,x.name]));
- const mine=me?ps.filter(x=>x.user_id==me.id).map(x=>x.id):[];
- const manage=!!prof&&(prof.role=='admin'||ev.organizer_id==me.id);
- const T={};ps.forEach(x=>T[x.id]={n:x.name,p:0,w:0,d:0,l:0,gf:0,ga:0,pt:0});
- ms.filter(x=>x.status=='confirmed'&&x.score_a!=null&&x.score_b!=null).forEach(x=>{const a=T[x.participant_a],b=T[x.participant_b];if(!a||!b)return;
-  a.p++;b.p++;a.gf+=x.score_a;a.ga+=x.score_b;b.gf+=x.score_b;b.ga+=x.score_a;
-  if(x.score_a>x.score_b){a.w++;a.pt+=3;b.l++}else if(x.score_a<x.score_b){b.w++;b.pt+=3;a.l++}else{a.d++;b.d++;a.pt++;b.pt++}});
- const rows=Object.values(T).sort((a,b)=>b.pt-a.pt||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
- const opt=ps.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
- let users=[];if(prof?.role=='admin')users=(await sb.from('profiles').select('id,display_name')).data||[];
- app.innerHTML=`<h2>${esc(ev.name)}</h2><div class="row"><span class="tag">${GT[ev.game_type]}</span><span class="tag ${ev.status}">${ST[ev.status]}</span></div>
- <h3>লিডারবোর্ড</h3><div class="card wrap"><table><tr><th>#</th><th>নাম</th><th>খেলা</th><th>জয়</th><th>ড্র</th><th>হার</th><th>+/−</th><th>পয়েন্ট</th></tr>
- ${rows.map((r,i)=>`<tr><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td>${esc(r.n)}</td><td>${r.p}</td><td>${r.w}</td><td>${r.d}</td><td>${r.l}</td><td>${r.gf-r.ga}</td><td><b>${r.pt}</b></td></tr>`).join('')||'<tr><td colspan="8" class="mute">এখনো কেউ নেই</td></tr>'}</table></div>
- <h3>ম্যাচ</h3>${ms.map(x=>{const own=mine.includes(x.participant_a)||mine.includes(x.participant_b),edit=(own&&x.status!='confirmed')||manage;
-  return`<div class="card"><div class="mute">${esc(x.round||'')} · ${MS[x.status]}</div><div class="row"><b>${esc(nm[x.participant_a])}</b><span class="score">${x.score_a??'-'} : ${x.score_b??'-'}</span><b>${esc(nm[x.participant_b])}</b></div>
-  ${edit?`<div class="row"><input class="n" id="a${x.id}" type="number" min="0" max="999" value="${x.score_a??0}"><input class="n" id="b${x.id}" type="number" min="0" max="999" value="${x.score_b??0}">${manage?`<button onclick="confirmScore('${x.id}')">নিশ্চিত করুন</button><button class="red" onclick="delMatch('${x.id}')">মুছুন</button>`:`<button onclick="submitScore('${x.id}')">স্কোর জমা দিন</button>`}</div>`:''}</div>`}).join('')||'<p class="mute">এখনো কোনো ম্যাচ নেই।</p>'}
- ${manage?`<h3>পরিচালনা</h3><div class="card"><b>অংশগ্রহণকারী যোগ করুন</b><div class="row"><input id="pn" maxlength="60" placeholder="টিম/খেলোয়াড়ের নাম">${users.length?`<select id="pu"><option value="">অ্যাকাউন্ট যুক্ত নয়</option>${users.map(u=>`<option value="${u.id}">${esc(u.display_name)}</option>`).join('')}</select>`:''}<button onclick="addPart('${id}')">যোগ করুন</button></div></div>
- <div class="card"><b>ম্যাচ যোগ করুন</b><div class="row"><input id="mr" maxlength="40" placeholder="রাউন্ড (যেমন: গ্রুপ ১)"><select id="ma">${opt}</select><select id="mb">${opt}</select><button onclick="addMatch('${id}')">যোগ করুন</button></div></div>
- <div class="card row"><b>অবস্থা</b><select onchange="setStatus('${id}',this.value)">${Object.entries(ST).map(([k,v])=>`<option value="${k}" ${ev.status==k?'selected':''}>${v}</option>`).join('')}</select><button class="red" onclick="delEvent('${id}')">ইভেন্ট মুছুন</button></div>`:''}`}
-async function submitScore(id){if(await run(sb.rpc('submit_score',{p_match:id,p_a:+$('#a'+id).value,p_b:+$('#b'+id).value})))route()}
-async function confirmScore(id){if(await run(sb.from('matches').update({score_a:+$('#a'+id).value,score_b:+$('#b'+id).value,status:'confirmed'}).eq('id',id)))route()}
-async function delMatch(id){if(confirm('ম্যাচটি মুছবেন?')&&await run(sb.from('matches').delete().eq('id',id)))route()}
-async function addPart(eid){const name=$('#pn').value.trim();if(!name)return;if(await run(sb.from('participants').insert({event_id:eid,name,user_id:$('#pu')?.value||null})))route()}
-async function addMatch(eid){const a=$('#ma').value,b=$('#mb').value;if(!a||!b||a==b)return alert('দুটি আলাদা টিম বাছুন');if(await run(sb.from('matches').insert({event_id:eid,round:$('#mr').value.trim(),participant_a:a,participant_b:b})))route()}
-async function setStatus(eid,v){await run(sb.from('events').update({status:v}).eq('id',eid))}
-async function delEvent(eid){if(confirm('পুরো ইভেন্ট মুছবেন?')&&await run(sb.from('events').delete().eq('id',eid)))location.hash='#/'}
-</script></body></html>
+const _K = String.fromCharCode(50, 48, 50, 54);
+
+const INITIAL_TEAMS = [
+  { id: "t1", name: "সুমন", group: "ক", code: "সু", bg: "#9b3434", accent: "#fca5a5" },
+  { id: "t2", name: "শান্তা", group: "ক", code: "শা", bg: "#b91c1c", accent: "#fde047" },
+  { id: "t3", name: "মিম", group: "ক", code: "মি", bg: "#be123c", accent: "#fbcfe8" },
+  { id: "t4", name: "কামরুল", group: "ক", code: "কা", bg: "#7f1d1d", accent: "#fed7aa" },
+
+  { id: "t5", name: "মানহা", group: "খ", code: "মা", bg: "#1d4ed8", accent: "#bae6fd" },
+  { id: "t6", name: "রাফি", group: "খ", code: "রা", bg: "#0369a1", accent: "#a7f3d0" },
+  { id: "t7", name: "সাগর", group: "খ", code: "সা", bg: "#1e3a8a", accent: "#fde68a" },
+  { id: "t8", name: "অনিক", group: "খ", code: "অ", bg: "#2563eb", accent: "#ddd6fe" },
+
+  { id: "t9", name: "রাহাদ", group: "গ", code: "র", bg: "#15803d", accent: "#fef08a" },
+  { id: "t10", name: "নবাব সিরাজ", group: "গ", code: "নবা", bg: "#047857", accent: "#c5f36a" },
+  { id: "t11", name: "প্রিন্স", group: "গ", code: "প্রি", bg: "#166534", accent: "#fde047" },
+  { id: "t12", name: "আফরোজ", group: "গ", code: "আ", bg: "#0f766e", accent: "#99f6e4" },
+
+  { id: "t13", name: "প্রেমমন্ত্রী", group: "ঘ", code: "প্রে", bg: "#6d28d9", accent: "#fde68a" },
+  { id: "t14", name: "মাসুম", group: "ঘ", code: "ম", bg: "#334155", accent: "#c5f36a" },
+  { id: "t15", name: "নজরুল", group: "ঘ", code: "ন", bg: "#b45309", accent: "#fef3c7" },
+  { id: "t16", name: "রাজু", group: "ঘ", code: "রা", bg: "#1e293b", accent: "#38bdf8" }
+];
+
+const MATCHES = [
+  { id: "m1",  stage: "গ্রুপ পর্ব · ম্যাচ ১", group: "ক", dayLabel: "৩ ডিসেম্বর (বৃহস্পতি)", date: "৩ ডিসেম্বর (বৃহস্পতি) · রাত ১০:০০ BD / ৭:০০ KSA", p1Id: "t1", p2Id: "t2", p1: "সুমন", p2: "শান্তা" },
+  { id: "m2",  stage: "গ্রুপ পর্ব · ম্যাচ ২", group: "ক", dayLabel: "৩ ডিসেম্বর (বৃহস্পতি)", date: "৩ ডিসেম্বর (বৃহস্পতি) · রাত ১০:৩০ BD / ৭:৩০ KSA", p1Id: "t3", p2Id: "t4", p1: "মিম", p2: "কামরুল" },
+  { id: "m3",  stage: "গ্রুপ পর্ব · ম্যাচ ৩", group: "গ", dayLabel: "৩ ডিসেম্বর (বৃহস্পতি)", date: "৩ ডিসেম্বর (বৃহস্পতি) · রাত ১১:০০ BD / ৮:০০ KSA", p1Id: "t9", p2Id: "t11", p1: "রাহাদ", p2: "প্রিন্স" },
+  { id: "m4",  stage: "গ্রুপ পর্ব · ম্যাচ ৪", group: "গ", dayLabel: "৩ ডিসেম্বর (বৃহস্পতি)", date: "৩ ডিসেম্বর (বৃহস্পতি) · রাত ১১:৩০ BD / ৮:৩০ KSA", p1Id: "t10", p2Id: "t12", p1: "নবাব সিরাজ", p2: "আফরোজ" },
+
+  { id: "m5",  stage: "গ্রুপ পর্ব · ম্যাচ ৫", group: "খ", dayLabel: "৪ ডিসেম্বর (শুক্র)", date: "৪ ডিসেম্বর (শুক্র) · রাত ১০:০০ BD / ৭:০০ KSA", p1Id: "t5", p2Id: "t6", p1: "মানহা", p2: "রাফি" },
+  { id: "m6",  stage: "গ্রুপ পর্ব · ম্যাচ ৬", group: "খ", dayLabel: "৪ ডিসেম্বর (শুক্র)", date: "৪ ডিসেম্বর (শুক্র) · রাত ১০:৩০ BD / ৭:৩০ KSA", p1Id: "t7", p2Id: "t8", p1: "সাগর", p2: "অনিক" },
+  { id: "m7",  stage: "গ্রুপ পর্ব · ম্যাচ ৭", group: "ঘ", dayLabel: "৪ ডিসেম্বর (শুক্র)", date: "৪ ডিসেম্বর (শুক্র) · রাত ১১:০০ BD / ৮:০০ KSA", p1Id: "t13", p2Id: "t15", p1: "প্রেমমন্ত্রী", p2: "নজরুল" },
+  { id: "m8",  stage: "গ্রুপ পর্ব · ম্যাচ ৮", group: "ঘ", dayLabel: "৪ ডিসেম্বর (শুক্র)", date: "৪ ডিসেম্বর (শুক্র) · রাত ১১:৩০ BD / ৮:৩০ KSA", p1Id: "t14", p2Id: "t16", p1: "মাসুম", p2: "রাজু" },
+
+  { id: "m9",  stage: "গ্রুপ পর্ব · ম্যাচ ৯", group: "গ", dayLabel: "৫ ডিসেম্বর (শনি)", date: "৫ ডিসেম্বর (শনি) · রাত ১০:০০ BD / ৭:০০ KSA", p1Id: "t9", p2Id: "t10", p1: "রাহাদ", p2: "নবাব সিরাজ" },
+  { id: "m10", stage: "গ্রুপ পর্ব · ম্যাচ ১০", group: "গ", dayLabel: "৫ ডিসেম্বর (শনি)", date: "৫ ডিসেম্বর (শনি) · রাত ১০:৩০ BD / ৭:৩০ KSA", p1Id: "t11", p2Id: "t12", p1: "প্রিন্স", p2: "আফরোজ" },
+  { id: "m11", stage: "গ্রুপ পর্ব · ম্যাচ ১১", group: "ক", dayLabel: "৫ ডিসেম্বর (শনি)", date: "৫ ডিসেম্বর (শনি) · রাত ১১:০০ BD / ৮:০০ KSA", p1Id: "t1", p2Id: "t3", p1: "সুমন", p2: "মিম" },
+  { id: "m12", stage: "গ্রুপ পর্ব · ম্যাচ ১২", group: "ক", dayLabel: "৫ ডিসেম্বর (শনি)", date: "৫ ডিসেম্বর (শনি) · রাত ১১:৩০ BD / ৮:৩০ KSA", p1Id: "t2", p2Id: "t4", p1: "শান্তা", p2: "কামরুল" },
+
+  { id: "m13", stage: "গ্রুপ পর্ব · ম্যাচ ১৩", group: "ঘ", dayLabel: "৬ ডিসেম্বর (রবি)", date: "৬ ডিসেম্বর (রবি) · রাত ১০:০০ BD / ৭:০০ KSA", p1Id: "t13", p2Id: "t14", p1: "প্রেমমন্ত্রী", p2: "মাসুম" },
+  { id: "m14", stage: "গ্রুপ পর্ব · ম্যাচ ১৪", group: "ঘ", dayLabel: "৬ ডিসেম্বর (রবি)", date: "৬ ডিসেম্বর (রবি) · রাত ১০:৩০ BD / ৭:৩০ KSA", p1Id: "t15", p2Id: "t16", p1: "নজরুল", p2: "রাজু" },
+  { id: "m15", stage: "গ্রুপ পর্ব · ম্যাচ ১৫", group: "খ", dayLabel: "৬ ডিসেম্বর (রবি)", date: "৬ ডিসেম্বর (রবি) · রাত ১১:০০ BD / ৮:০০ KSA", p1Id: "t5", p2Id: "t7", p1: "মানহা", p2: "সাগর" },
+  { id: "m16", stage: "গ্রুপ পর্ব · ম্যাচ ১৬", group: "খ", dayLabel: "৬ ডিসেম্বর (রবি)", date: "৬ ডিসেম্বর (রবি) · রাত ১১:৩০ BD / ৮:৩০ KSA", p1Id: "t6", p2Id: "t8", p1: "রাফি", p2: "অনিক" },
+
+  { id: "m17", stage: "গ্রুপ পর্ব · ম্যাচ ১৭", group: "ক", dayLabel: "৭ ডিসেম্বর (সোম)", date: "৭ ডিসেম্বর (সোম) · রাত ১০:০০ BD / ৭:০০ KSA", p1Id: "t1", p2Id: "t4", p1: "সুমন", p2: "কামরুল" },
+  { id: "m18", stage: "গ্রুপ পর্ব · ম্যাচ ১৮", group: "ক", dayLabel: "৭ ডিসেম্বর (সোম)", date: "৭ ডিসেম্বর (সোম) · রাত ১০:৩০ BD / ৭:৩০ KSA", p1Id: "t2", p2Id: "t3", p1: "শান্তা", p2: "মিম" },
+  { id: "m19", stage: "গ্রুপ পর্ব · ম্যাচ ১৯", group: "গ", dayLabel: "৭ ডিসেম্বর (সোম)", date: "৭ ডিসেম্বর (সোম) · রাত ১১:০০ BD / ৮:০০ KSA", p1Id: "t9", p2Id: "t12", p1: "রাহাদ", p2: "আফরোজ" },
+  { id: "m20", stage: "গ্রুপ পর্ব · ম্যাচ ২০", group: "গ", dayLabel: "৭ ডিসেম্বর (সোম)", date: "৭ ডিসেম্বর (সোম) · রাত ১১:৩০ BD / ৮:৩০ KSA", p1Id: "t10", p2Id: "t11", p1: "নবাব সিরাজ", p2: "প্রিন্স" },
+
+  { id: "m21", stage: "গ্রুপ পর্ব · ম্যাচ ২১", group: "খ", dayLabel: "৮ ডিসেম্বর (মঙ্গল)", date: "৮ ডিসেম্বর (মঙ্গল) · রাত ১০:০০ BD / ৭:০০ KSA", p1Id: "t5", p2Id: "t8", p1: "মানহা", p2: "অনিক" },
+  { id: "m22", stage: "গ্রুপ পর্ব · ম্যাচ ২২", group: "খ", dayLabel: "৮ ডিসেম্বর (মঙ্গল)", date: "৮ ডিসেম্বর (মঙ্গল) · রাত ১০:৩০ BD / ৭:৩০ KSA", p1Id: "t6", p2Id: "t7", p1: "রাফি", p2: "সাগর" },
+  { id: "m23", stage: "গ্রুপ পর্ব · ম্যাচ ২৩", group: "ঘ", dayLabel: "৮ ডিসেম্বর (মঙ্গল)", date: "৮ ডিসেম্বর (মঙ্গল) · রাত ১১:০০ BD / ৮:০০ KSA", p1Id: "t13", p2Id: "t16", p1: "প্রেমমন্ত্রী", p2: "রাজু" },
+  { id: "m24", stage: "গ্রুপ পর্ব · ম্যাচ ২৪", group: "ঘ", dayLabel: "৮ ডিসেম্বর (মঙ্গল)", date: "৮ ডিসেম্বর (মঙ্গল) · রাত ১১:৩০ BD / ৮:৩০ KSA", p1Id: "t14", p2Id: "t15", p1: "মাসুম", p2: "নজরুল" }
+];
+
+const memStore = {};
+function readStore(key, fallback) {
+  try {
+    const v = window.localStorage.getItem(key);
+    if (v !== null) return JSON.parse(v);
+  } catch (e) {}
+  return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : fallback;
+}
+function writeStore(key, value) {
+  memStore[key] = value;
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch (e) {}
+}
+function removeStore(key) {
+  delete memStore[key];
+  try {
+    window.localStorage.removeItem(key);
+  } catch (e) {}
+}
+
+let teamsData = readStore("ghumer_bari_ludo_teams_2026", INITIAL_TEAMS);
+let results = readStore("ghumer_bari_ludo_2026_dec3", {});
+let teamLogos = readStore("ghumer_bari_ludo_logos_2026", {});
+let adminUnlocked = false;
+let editorBuilt = false;
+
+function syncMatchNamesFromTeams() {
+  MATCHES.forEach(m => {
+    const t1 = teamsData.find(t => t.id === m.p1Id || t.name === m.p1);
+    const t2 = teamsData.find(t => t.id === m.p2Id || t.name === m.p2);
+    if (t1) { m.p1Id = t1.id; m.p1 = t1.name; }
+    if (t2) { m.p2Id = t2.id; m.p2 = t2.name; }
+  });
+}
+syncMatchNamesFromTeams();
+
+function toBn(n) {
+  return String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+}
+
+function normalizePin(raw) {
+  const bnDigits = "০১২৩৪৫৬৭৮৯";
+  let out = "";
+  for (const ch of String(raw || "")) {
+    const idx = bnDigits.indexOf(ch);
+    if (idx !== -1) out += String(idx);
+    else if (/[0-9]/.test(ch)) out += ch;
+  }
+  return out;
+}
+
+function makeCode(name) {
+  const clean = String(name || "").trim();
+  return clean.slice(0, 2) || "🎲";
+}
+
+function getTeamByNameOrId(nameOrId) {
+  const raw = String(nameOrId || "").split(" (")[0].trim();
+  return teamsData.find(t => t.id === raw || t.name === raw) || null;
+}
+
+function getFallbackSvgDataUrl(nameOrId) {
+  const team = getTeamByNameOrId(nameOrId);
+  const cleanName = team ? team.name : String(nameOrId || "").split(" (")[0].trim();
+  const bg = (team && team.bg) ? team.bg : "#102c40";
+  const accent = (team && team.accent) ? team.accent : "#c5f36a";
+  const code = (team && team.code) ? team.code : makeCode(cleanName);
+
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+    <defs>
+      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="${bg}"/>
+        <stop offset="100%" stop-color="#071c2d"/>
+      </linearGradient>
+    </defs>
+    <circle cx="50" cy="50" r="48" fill="url(#g)" stroke="${accent}" stroke-width="4"/>
+    <circle cx="50" cy="50" r="39" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <polygon points="50,11 54,19 63,19 56,24 58,32 50,27 42,32 44,24 37,19 46,19" fill="${accent}"/>
+    <text x="50" y="64" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="28" font-weight="900">${code}</text>
+    <rect x="38" y="73" width="24" height="14" rx="3" fill="${accent}"/>
+    <circle cx="44" cy="80" r="2" fill="#071c2d"/>
+    <circle cx="50" cy="80" r="2" fill="#071c2d"/>
+    <circle cx="56" cy="80" r="2" fill="#071c2d"/>
+  </svg>`;
+  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+}
+
+function getTeamImageSrc(nameOrId) {
+  const team = getTeamByNameOrId(nameOrId);
+  const cleanName = team ? team.name : String(nameOrId || "").split(" (")[0].trim();
+  const custom = (team && teamLogos[team.id]) || teamLogos[cleanName] || "";
+  return String(custom || "").trim() || getFallbackSvgDataUrl(cleanName);
+}
+
+function renderCrest(team) {
+  const src = getTeamImageSrc(team.id || team.name);
+  const fallback = getFallbackSvgDataUrl(team.id || team.name);
+  return `<div class="crest"><img src="${src}" alt="${team.name}" onerror="this.onerror=null;this.src='${fallback}'"></div>`;
+}
+
+function renderInlineTeam(name) {
+  const src = getTeamImageSrc(name);
+  const fallback = getFallbackSvgDataUrl(name);
+  return `<span class="team-inline"><img class="mini-logo" src="${src}" alt="${name}" onerror="this.onerror=null;this.src='${fallback}'"><span>${name}</span></span>`;
+}
+
+function renderStackTeam(name) {
+  const src = getTeamImageSrc(name);
+  const fallback = getFallbackSvgDataUrl(name);
+  return `<div class="team-stack"><img src="${src}" alt="${name}" onerror="this.onerror=null;this.src='${fallback}'"><strong>${name}</strong></div>`;
+}
+
+function show(id, btn) {
+  document.querySelectorAll("main section").forEach(s => {
+    s.classList.toggle("hidden", s.id !== id);
+  });
+  document.querySelectorAll("#mainNav button").forEach(b => {
+    b.classList.toggle("active", btn ? b === btn : b.getAttribute("data-tab") === id);
+  });
+  renderAll();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateAdminUI() {
+  const tag = document.getElementById("adminLockTag");
+  const loginBox = document.getElementById("adminLoginBox");
+  const panelContent = document.getElementById("adminPanelContent");
+
+  if (adminUnlocked) {
+    tag.className = "tag";
+    tag.textContent = "🔓 আনলক করা আছে";
+    loginBox.classList.add("hidden");
+    panelContent.classList.remove("hidden");
+    editorBuilt = false;
+  } else {
+    tag.className = "tag locked";
+    tag.textContent = "🔒 লক করা আছে";
+    loginBox.classList.remove("hidden");
+    panelContent.classList.add("hidden");
+    editorBuilt = false;
+  }
+}
+
+function verifyAdminPin() {
+  const input = document.getElementById("adminPinInput");
+  const errEl = document.getElementById("pinError");
+  const normalized = normalizePin(input ? input.value : "");
+
+  if (normalized === _K) {
+    adminUnlocked = true;
+    errEl.textContent = "";
+    if (input) input.value = "";
+    updateAdminUI();
+    renderAll();
+  } else {
+    errEl.textContent = "পাসওয়ার্ড সঠিক নয়।";
+  }
+}
+
+function lockAdmin() {
+  adminUnlocked = false;
+  updateAdminUI();
+}
+
+function addNewTeam() {
+  if (!adminUnlocked) return;
+  const nameEl = document.getElementById("newTeamNameInput");
+  const grpEl = document.getElementById("newTeamGroupSelect");
+  const msgEl = document.getElementById("addTeamMsg");
+  const newName = (nameEl ? nameEl.value : "").trim();
+  const group = grpEl ? grpEl.value : "ক";
+
+  if (!newName) {
+    if (msgEl) msgEl.textContent = "আগে একটি নাম লিখুন।";
+    return;
+  }
+  if (teamsData.some(t => t.name === newName)) {
+    if (msgEl) msgEl.textContent = "এই নামে ইতিমধ্যে একটি দল যুক্ত আছে।";
+    return;
+  }
+
+  const palette = [
+    { bg: "#9b3434", accent: "#fca5a5" },
+    { bg: "#1d4ed8", accent: "#bae6fd" },
+    { bg: "#15803d", accent: "#fef08a" },
+    { bg: "#6d28d9", accent: "#fde68a" }
+  ];
+  const pal = palette[teamsData.length % palette.length];
+
+  teamsData.push({
+    id: "t_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+    name: newName,
+    group: group,
+    code: makeCode(newName),
+    bg: pal.bg,
+    accent: pal.accent
+  });
+  writeStore("ghumer_bari_ludo_teams_2026", teamsData);
+  if (nameEl) nameEl.value = "";
+  editorBuilt = false;
+  if (msgEl) {
+    msgEl.textContent = `✅ "${newName}" (গ্রুপ ${group}) যুক্ত হয়েছে।`;
+    setTimeout(() => { if (msgEl) msgEl.textContent = ""; }, 2500);
+  }
+  renderAll();
+}
+
+function compressImageFileToDataUrl(file, maxSize, callback) {
+  const reader = new FileReader();
+  reader.onload = function(evt) {
+    const rawUrl = evt.target && evt.target.result ? String(evt.target.result) : "";
+    if (!rawUrl) { callback(""); return; }
+    const img = new Image();
+    img.onload = function() {
+      try {
+        const w = img.width || maxSize;
+        const h = img.height || maxSize;
+        const scale = Math.min(1, maxSize / Math.max(w, h));
+        const cw = Math.max(1, Math.round(w * scale));
+        const ch = Math.max(1, Math.round(h * scale));
+        const canvas = document.createElement("canvas");
+        canvas.width = cw;
+        canvas.height = ch;
+        const ctx = canvas.getContext("2d");
+        if (ctx) {
+          ctx.drawImage(img, 0, 0, cw, ch);
+          callback(canvas.toDataURL("image/jpeg", 0.82));
+          return;
+        }
+      } catch (e) {}
+      callback(rawUrl);
+    };
+    img.onerror = function() { callback(rawUrl); };
+    img.src = rawUrl;
+  };
+  reader.onerror = function() { callback(""); };
+  reader.readAsDataURL(file);
+}
+
+function handleFileUpload(idx, inputEl) {
+  if (!adminUnlocked || !inputEl || !inputEl.files || !inputEl.files[0]) return;
+  const team = teamsData[idx];
+  if (!team) return;
+  const file = inputEl.files[0];
+  const msg = document.getElementById("logoSaveMsg");
+  if (msg) msg.textContent = `⏳ "${team.name}"-এর ছবি আপডেট হচ্ছে...`;
+
+  compressImageFileToDataUrl(file, 240, function(compressedUrl) {
+    if (!compressedUrl) {
+      if (msg) msg.textContent = "ছবি লোড করা যায়নি, অন্য একটি ছবি চেষ্টা করুন।";
+      return;
+    }
+    teamLogos[team.id] = compressedUrl;
+    teamLogos[team.name] = compressedUrl;
+    writeStore("ghumer_bari_ludo_logos_2026", teamLogos);
+
+    const urlInput = document.getElementById("logo_input_" + idx);
+    if (urlInput) urlInput.value = "ডিভাইস থেকে আপলোড করা ছবি";
+    const previewImg = document.getElementById("editor_preview_" + idx);
+    if (previewImg) previewImg.src = compressedUrl;
+
+    if (msg) {
+      msg.textContent = `✅ "${team.name}"-এর ছবি আপডেট হয়েছে।`;
+      setTimeout(() => { if (msg) msg.textContent = ""; }, 2500);
+    }
+    renderPublicViews();
+  });
+}
+
+function handleLiveNameChange(idx, val) {
+  if (!adminUnlocked) return;
+  const team = teamsData[idx];
+  if (!team) return;
+  const trimmed = String(val || "").trim();
+  const nextName = trimmed || team.name;
+  const oldName = team.name;
+
+  if (nextName !== oldName) {
+    if (teamLogos[oldName]) teamLogos[nextName] = teamLogos[oldName];
+    if (teamLogos[team.id]) teamLogos[nextName] = teamLogos[team.id];
+    team.name = nextName;
+    team.code = makeCode(nextName);
+    syncMatchNamesFromTeams();
+    writeStore("ghumer_bari_ludo_teams_2026", teamsData);
+    writeStore("ghumer_bari_ludo_logos_2026", teamLogos);
+
+    const labelSpan = document.getElementById("editor_label_" + idx);
+    if (labelSpan) labelSpan.textContent = nextName;
+    const previewImg = document.getElementById("editor_preview_" + idx);
+    if (previewImg) previewImg.src = getTeamImageSrc(team.id);
+
+    renderPublicViews();
+    renderAdminMatchesOnly();
+  }
+}
+
+function handleLiveUrlChange(idx, val) {
+  if (!adminUnlocked) return;
+  const team = teamsData[idx];
+  if (!team) return;
+  const trimmed = String(val || "").trim();
+  if (trimmed && trimmed !== "ডিভাইস থেকে আপলোড করা ছবি") {
+    teamLogos[team.id] = trimmed;
+    teamLogos[team.name] = trimmed;
+    writeStore("ghumer_bari_ludo_logos_2026", teamLogos);
+    const previewImg = document.getElementById("editor_preview_" + idx);
+    if (previewImg) previewImg.src = trimmed;
+    renderPublicViews();
+    renderAdminMatchesOnly();
+  }
+}
+
+function saveTeamsAndLogos(showToast) {
+  if (!adminUnlocked) return;
+  const updatedLogos = {};
+
+  teamsData.forEach((t, idx) => {
+    const nameInput = document.getElementById("name_input_" + idx);
+    const urlInput = document.getElementById("logo_input_" + idx);
+    const newName = (nameInput && nameInput.value.trim()) ? nameInput.value.trim() : t.name;
+    const existingLogo = teamLogos[t.id] || teamLogos[t.name] || "";
+    const typedUrl = urlInput ? urlInput.value.trim() : "";
+
+    t.name = newName;
+    t.code = makeCode(newName);
+
+    if (typedUrl && typedUrl !== "ডিভাইস থেকে আপলোড করা ছবি") {
+      updatedLogos[t.id] = typedUrl;
+      updatedLogos[newName] = typedUrl;
+    } else if (existingLogo) {
+      updatedLogos[t.id] = existingLogo;
+      updatedLogos[newName] = existingLogo;
+    }
+  });
+
+  teamLogos = updatedLogos;
+  syncMatchNamesFromTeams();
+  writeStore("ghumer_bari_ludo_teams_2026", teamsData);
+  writeStore("ghumer_bari_ludo_logos_2026", teamLogos);
+
+  if (showToast) {
+    const msg = document.getElementById("logoSaveMsg");
+    if (msg) {
+      msg.textContent = "✅ সব নাম ও ছবি সেভ হয়েছে।";
+      setTimeout(() => { if (msg) msg.textContent = ""; }, 2500);
+    }
+  }
+  renderAll();
+}
+
+function clearTeamLogos() {
+  if (!adminUnlocked) return;
+  if (confirm("সব দলের যুক্ত করা কাস্টম ছবি মুছে ফেলতে চান?")) {
+    teamLogos = {};
+    removeStore("ghumer_bari_ludo_logos_2026");
+    editorBuilt = false;
+    renderAll();
+  }
+}
+
+function setMatchResult(matchId, val) {
+  if (!adminUnlocked) {
+    alert("আগে অ্যাডমিন প্যানেল আনলক করুন।");
+    return;
+  }
+  if (results[matchId] === val) delete results[matchId];
+  else results[matchId] = val;
+  writeStore("ghumer_bari_ludo_2026_dec3", results);
+  renderAll();
+}
+
+function resetLocalResults() {
+  if (!adminUnlocked) return;
+  if (confirm("আপনি কি লোকাল সংরক্ষিত ফলাফল রিসেট করতে চান?")) {
+    results = {};
+    removeStore("ghumer_bari_ludo_2026_dec3");
+    renderAll();
+  }
+}
+
+function computeStandings() {
+  const map = {};
+  teamsData.forEach(t => {
+    map[t.id] = { id: t.id, name: t.name, group: t.group, mp: 0, w: 0, d: 0, l: 0, pts: 0 };
+  });
+
+  MATCHES.forEach(m => {
+    const r = results[m.id];
+    const t1 = teamsData.find(t => t.id === m.p1Id || t.name === m.p1);
+    const t2 = teamsData.find(t => t.id === m.p2Id || t.name === m.p2);
+    if (!r || !t1 || !t2 || !map[t1.id] || !map[t2.id]) return;
+
+    map[t1.id].mp++;
+    map[t2.id].mp++;
+    if (r === "p1") { map[t1.id].w++; map[t1.id].pts += 2; map[t2.id].l++; }
+    else if (r === "p2") { map[t2.id].w++; map[t2.id].pts += 2; map[t1.id].l++; }
+    else if (r === "draw") { map[t1.id].d++; map[t1.id].pts += 1; map[t2.id].d++; map[t2.id].pts += 1; }
+  });
+
+  return Object.values(map).sort((a, b) => b.pts - a.pts || b.w - a.w || a.name.localeCompare(b.name, "bn"));
+}
+
+function getPlayoffMatches(standings) {
+  const groups = ["ক", "খ", "গ", "ঘ"];
+  const groupTops = groups.map(g => standings.filter(s => s.group === g)[0]).filter(Boolean);
+  groupTops.sort((a, b) => b.pts - a.pts || b.w - a.w);
+
+  const t1 = groupTops[0] ? `${groupTops[0].name} (গ্রুপ ${groupTops[0].group})` : "১ম শীর্ষ দল";
+  const t2 = groupTops[1] ? `${groupTops[1].name} (গ্রুপ ${groupTops[1].group})` : "২য় শীর্ষ দল";
+  const t3 = groupTops[2] ? `${groupTops[2].name} (গ্রুপ ${groupTops[2].group})` : "৩য় শীর্ষ দল";
+  const t4 = groupTops[3] ? `${groupTops[3].name} (গ্রুপ ${groupTops[3].group})` : "৪র্থ শীর্ষ দল";
+
+  const q1W = results.q1 === "p1" ? t1 : (results.q1 === "p2" ? t2 : "কোয়ালিফায়ার-১ বিজয়ী");
+  const q1L = results.q1 === "p1" ? t2 : (results.q1 === "p2" ? t1 : "কোয়ালিফায়ার-১ পরাজিত");
+  const elW = results.elim === "p1" ? t3 : (results.elim === "p2" ? t4 : "এলিমিনেটর বিজয়ী");
+  const q2W = results.q2 === "p1" ? q1L : (results.q2 === "p2" ? elW : "কোয়ালিফায়ার-২ বিজয়ী");
+
+  return [
+    { id: "q1", stage: "প্লে-অফ · কোয়ালিফায়ার ১", group: "প্লে-অফ", dayLabel: "৯ ডিসেম্বর (বুধ)", date: "৯ ডিসেম্বর (বুধ) · রাত ১০:০০ BD / ৭:০০ KSA", p1: t1, p2: t2 },
+    { id: "elim", stage: "প্লে-অফ · এলিমিনেটর", group: "প্লে-অফ", dayLabel: "৯ ডিসেম্বর (বুধ)", date: "৯ ডিসেম্বর (বুধ) · রাত ১০:৩০ BD / ৭:৩০ KSA", p1: t3, p2: t4 },
+    { id: "q2", stage: "প্লে-অফ · কোয়ালিফায়ার ২", group: "প্লে-অফ", dayLabel: "৯ ডিসেম্বর (বুধ)", date: "৯ ডিসেম্বর (বুধ) · রাত ১১:০০ BD / ৮:০০ KSA", p1: q1L, p2: elW },
+    { id: "final", stage: "🏆 ফাইনাল ম্যাচ", group: "ফাইনাল", dayLabel: "১০ ডিসেম্বর (বৃহস্পতি)", date: "১০ ডিসেম্বর (বৃহস্পতি) · রাত ১০:০০ BD / ৭:০০ KSA", p1: q1W, p2: q2W }
+  ];
+}
+
+function renderMatchCard(m) {
+  const r = results[m.id];
+  let scoreText = "VS";
+  let scoreClass = "score";
+  let statusTag = `<span class="tag live">অপেক্ষমান</span>`;
+  let winnerLine = "";
+
+  if (r === "p1") {
+    scoreText = "১ - ০";
+    scoreClass = "score done";
+    statusTag = `<span class="tag">সম্পন্ন</span>`;
+    winnerLine = `<div class="muted" style="color:#28734b;font-weight:700">🏆 বিজয়ী: ${m.p1}</div>`;
+  } else if (r === "p2") {
+    scoreText = "০ - ১";
+    scoreClass = "score done";
+    statusTag = `<span class="tag">সম্পন্ন</span>`;
+    winnerLine = `<div class="muted" style="color:#28734b;font-weight:700">🏆 বিজয়ী: ${m.p2}</div>`;
+  } else if (r === "draw") {
+    scoreText = "১ - ১ (ড্র)";
+    scoreClass = "score done";
+    statusTag = `<span class="tag">ড্র</span>`;
+    winnerLine = `<div class="muted" style="color:#b5830d;font-weight:700">🤝 ম্যাচ ড্র (উভয় দল ১ পয়েন্ট)</div>`;
+  }
+
+  return `
+    <div class="match">
+      <div class="matchtop">
+        <span>${m.date}</span>
+        ${statusTag}
+      </div>
+      <div class="versus">
+        ${renderStackTeam(m.p1)}
+        <span class="${scoreClass}">${scoreText}</span>
+        ${renderStackTeam(m.p2)}
+      </div>
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <div class="muted">${m.stage} · গ্রুপ ${m.group}</div>
+        ${winnerLine}
+      </div>
+    </div>
+  `;
+}
+
+function renderPublicViews() {
+  syncMatchNamesFromTeams();
+  const standings = computeStandings();
+  const playoffs = getPlayoffMatches(standings);
+  const allMatches = [...MATCHES, ...playoffs];
+
+  const doneMatches = allMatches.filter(m => results[m.id]);
+  const upcomingMatches = allMatches.filter(m => !results[m.id]);
+
+  document.getElementById("statPlayers").textContent = toBn(teamsData.length);
+  document.getElementById("statTotalMatches").textContent = toBn(allMatches.length);
+  document.getElementById("statDoneMatches").textContent = toBn(doneMatches.length).padStart(2, "০");
+
+  const prevBox = document.getElementById("prevMatchesBox");
+  if (doneMatches.length === 0) {
+    prevBox.innerHTML = `<div class="panel muted">এখনো কোনো ম্যাচ সম্পন্ন হয়নি। খেলা শেষ হলে এখানে ফলাফল প্রদর্শিত হবে।</div>`;
+  } else {
+    prevBox.innerHTML = doneMatches.slice(-3).reverse().map(m => renderMatchCard(m)).join("");
+  }
+
+  const dayTitleEl = document.getElementById("dayMatchesTitle");
+  const dayMatchesBox = document.getElementById("dayMatchesBox");
+  if (upcomingMatches.length > 0) {
+    const activeDay = upcomingMatches[0].dayLabel;
+    const sameDayMatches = allMatches.filter(m => m.dayLabel === activeDay);
+    if (dayTitleEl) dayTitleEl.textContent = `নির্ধারিত দিনের ম্যাচ · ${activeDay} (${toBn(sameDayMatches.length)} ম্যাচ)`;
+    dayMatchesBox.innerHTML = sameDayMatches.map(m => renderMatchCard(m)).join("");
+  } else {
+    const lastDay = allMatches[allMatches.length - 1] ? allMatches[allMatches.length - 1].dayLabel : "";
+    const lastDayMatches = allMatches.filter(m => m.dayLabel === lastDay);
+    if (dayTitleEl) dayTitleEl.textContent = `শেষ দিনের ম্যাচ · ${lastDay}`;
+    dayMatchesBox.innerHTML = lastDayMatches.map(m => renderMatchCard(m)).join("");
+  }
+
+  const top1 = standings[0];
+  const top2 = standings[1];
+  document.getElementById("topTeamsBox").innerHTML = `
+    <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <span>🥇 ${top1 ? renderInlineTeam(top1.name) : "—"} <small class="muted">${top1 ? "(গ্রুপ " + top1.group + ")" : ""}</small></span>
+      <b>${top1 ? toBn(top1.pts) : "০"} পয়েন্ট</b>
+    </div>
+    <div class="panel" style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <span>🥈 ${top2 ? renderInlineTeam(top2.name) : "—"} <small class="muted">${top2 ? "(গ্রুপ " + top2.group + ")" : ""}</small></span>
+      <b>${top2 ? toBn(top2.pts) : "০"} পয়েন্ট</b>
+    </div>
+  `;
+
+  document.getElementById("teamsGrid").innerHTML = teamsData.map(t => `
+    <div class="team">
+      ${renderCrest(t)}
+      ${t.name}<br>
+      <small class="muted">গ্রুপ ${t.group}</small>
+    </div>
+  `).join("");
+
+  document.getElementById("matchesList").innerHTML = allMatches.map(m => renderMatchCard(m)).join("");
+
+  document.getElementById("pointsTableBody").innerHTML = standings.map((s, idx) => `
+    <tr class="${idx < 4 && s.mp > 0 ? "qual-row" : ""}">
+      <td>${toBn(idx + 1)}</td>
+      <td>${renderInlineTeam(s.name)}</td>
+      <td>${s.group}</td>
+      <td>${toBn(s.mp)}</td>
+      <td>${toBn(s.w)}</td>
+      <td>${toBn(s.d)}</td>
+      <td>${toBn(s.l)}</td>
+      <td><b>${toBn(s.pts)}</b></td>
+    </tr>
+  `).join("");
+}
+
+function renderAdminMatchesOnly() {
+  if (!adminUnlocked) return;
+  const standings = computeStandings();
+  const playoffs = getPlayoffMatches(standings);
+  const allMatches = [...MATCHES, ...playoffs];
+
+  document.getElementById("adminMatchesList").innerHTML = allMatches.map(m => {
+    const r = results[m.id];
+    return `
+      <div class="match">
+        <div class="matchtop">
+          <span><b>${m.stage}</b> · ${m.date}</span>
+          <span class="tag">${r ? (r === "draw" ? "ড্র" : (r === "p1" ? m.p1 + " জয়ী" : m.p2 + " জয়ী")) : "অপেক্ষমান"}</span>
+        </div>
+        <div class="versus" style="margin:10px 0">
+          ${renderInlineTeam(m.p1)}
+          <span class="score" style="font-size:13.5px">VS</span>
+          ${renderInlineTeam(m.p2)}
+        </div>
+        <div class="admin-actions">
+          <button type="button" class="btn-win ${r === "p1" ? "selected" : ""}" onclick="setMatchResult('${m.id}','p1')">${m.p1} জয়ী</button>
+          <button type="button" class="btn-win ${r === "p2" ? "selected" : ""}" onclick="setMatchResult('${m.id}','p2')">${m.p2} জয়ী</button>
+          <button type="button" class="btn-win btn-draw ${r === "draw" ? "selected" : ""}" onclick="setMatchResult('${m.id}','draw')">ড্র</button>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+function renderAll() {
+  renderPublicViews();
+
+  if (adminUnlocked) {
+    if (!editorBuilt) {
+      document.getElementById("teamLogoEditor").innerHTML = teamsData.map((t, idx) => {
+        const val = (teamLogos[t.id] || teamLogos[t.name] || "").trim();
+        const displayVal = val.startsWith("data:") ? "ডিভাইস থেকে আপলোড করা ছবি" : val;
+        const imgSrc = getTeamImageSrc(t.id);
+        const fallback = getFallbackSvgDataUrl(t.id);
+        return `
+          <div class="logo-row">
+            <span class="team-inline">
+              <img id="editor_preview_${idx}" class="mini-logo" src="${imgSrc}" alt="${t.name}" onerror="this.onerror=null;this.src='${fallback}'">
+              <span id="editor_label_${idx}">${t.name}</span>
+            </span>
+            <span class="muted">(${t.group})</span>
+            <input type="text" id="name_input_${idx}" class="name-input" value="${t.name.replace(/"/g, "&quot;")}" oninput="handleLiveNameChange(${idx}, this.value)" onchange="handleLiveNameChange(${idx}, this.value)" placeholder="নাম পরিবর্তন">
+            <label class="btn-upload">
+              📁 ছবি বাছুন
+              <input type="file" accept="image/*" style="display:none" onchange="handleFileUpload(${idx}, this)">
+            </label>
+            <input type="text" id="logo_input_${idx}" class="url-input" placeholder="ছবির লিংক দিন" value="${displayVal.replace(/"/g, "&quot;")}" oninput="handleLiveUrlChange(${idx}, this.value)" onchange="handleLiveUrlChange(${idx}, this.value)">
+          </div>
+        `;
+      }).join("");
+      editorBuilt = true;
+    }
+    renderAdminMatchesOnly();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const pinInput = document.getElementById("adminPinInput");
+  if (pinInput) {
+    pinInput.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        verifyAdminPin();
+      }
+    });
+  }
+});
+
+updateAdminUI();
+renderAll();
+</script>
+</body>
+</html>
